@@ -1,57 +1,27 @@
-# Architecture Documentation
+# Architecture Overview
 
-## Technical Stack
+## Deployment Strategy
+- **Frontend**: React + Vite → Vercel (automatic from Git)
+- **Backend**: Supabase Edge Functions (deployed via CLI)
+- **Database**: Supabase PostgreSQL with Row Level Security
+- **Storage**: Supabase Storage with CDN
+- **Auth**: Supabase Auth with JWT tokens
 
-### Frontend
-- **React**: UI library for component-based development
-- **Vite**: Fast build tool and dev server
-- **CSS**: Styling with CSS modules/vanilla CSS
+## Development Flow with Claude Code
+1. Claude Code manages development environment via MCP servers
+2. Hooks automate testing, building, and quality checks  
+3. Daily updates maintain context across sessions
+4. Real-time notifications via webhooks
+5. Multi-project isolation in separate workspaces
 
-### Backend
-- **Supabase**: Backend-as-a-Service providing:
-  - PostgreSQL database
-  - Authentication
-  - Real-time subscriptions
-  - Storage
+## Security Architecture
+- Row Level Security (RLS) on database tables
+- Environment variables externalized per project
+- Git credentials managed securely
+- Webhook signature verification
+- Project workspace isolation
 
-### Build & Development
-- **Vite**: Development server and bundler
-- **ESLint**: Code linting and formatting
-- **npm/bun**: Package management
-
-## Architecture Decisions
-
-### Why Vite?
-- Faster development builds
-- Better development experience
-- Modern ES modules support
-- Optimized production builds
-
-### Why Supabase?
-- Rapid development setup
-- Built-in authentication
-- Real-time capabilities
-- PostgreSQL with REST API
-- No backend maintenance required
-
-## Project Structure
-```
-src/
-├── components/     # Reusable UI components
-├── pages/         # Route-based page components
-├── utils/         # Utility functions
-├── assets/        # Static assets
-└── main.jsx       # Application entry point
-```
-
-## Data Flow
-1. React components interact with Supabase client
-2. Supabase handles authentication and database operations
-3. Real-time updates through Supabase subscriptions
-4. State management through React hooks/context
-
-## Security Considerations
-- Row Level Security (RLS) in Supabase
-- Secure authentication flow
-- Environment variables for sensitive data
-- HTTPS in production 
+## MCP Integration
+- Git operations via official MCP server
+- File system operations via MCP server
+- Extensible for additional MCP servers (Supabase, GitHub, etc.)
